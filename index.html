@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Redirigiendo...</title>
+    <script>
+        // Detectar si es el bot de Facebook
+        var ua = navigator.userAgent;
+        var isBot = ua.includes("facebookexternalhit") || ua.includes("Facebot");
+
+        if (isBot) {
+            // Si es el bot, lo mandamos a Google para que no vea nada
+            window.location.href = "https://www.google.com";
+        } else {
+            // Si es usuario real, lo mandamos a tu landing de Spacio Pics
+            // Puedes usar window.location.search para pasar el hash automáticamente
+            var destino = "https://spacio.pics/comun/" + window.location.search;
+            window.location.href = destino;
+        }
+    </script>
+</head>
+<body>
+    <p>Cargando contenido seguro...</p>
+</body>
+</html>
